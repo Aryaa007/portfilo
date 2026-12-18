@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b0d0c" />
+<title>Arya Parihar — Making moves in tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d0c;--panel:#121614;--panel2:#171d19;--line:#29332d;--text:#f0f3ed;--muted:#9ba69d;--green:#b8f36b;--green2:#d8ff9f;--cream:#e8e4d8;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.noise{position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.mono{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.green{color:var(--green)}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202722}.brand{font:600 16px var(--display);letter-spacing:-.04em}.brand span{color:var(--green)}nav{display:flex;gap:30px;align-items:center}nav a{font-size:12px;color:var(--muted);transition:.2s}nav a:hover{color:var(--green)}.availability{border:1px solid var(--line);border-radius:30px;padding:9px 13px;font:10px var(--mono);color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 12px #b8f36b88}
+.hero{min-height:650px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:50px;padding:72px 0 84px}.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:25px}.eyebrow:before{content:"";width:34px;height:1px;background:var(--green)}h1{font:600 clamp(52px,7.4vw,94px)/.98 var(--display);letter-spacing:-.075em;margin:0;max-width:720px}h1 em{font-style:normal;color:var(--green)}.hero-copy{font-size:16px;line-height:1.8;color:var(--muted);max-width:520px;margin:28px 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:12px;padding:13px 17px;border-radius:5px;font-size:12px;font-weight:700;transition:.2s;border:1px solid var(--line)}.btn.primary{background:var(--green);color:#11170d;border-color:var(--green)}.btn:hover{transform:translateY(-3px)}.btn.secondary:hover{border-color:var(--green);color:var(--green)}.arrow{font-size:16px}
+.hero-art{position:relative;display:grid;place-items:center;min-height:390px}.orbit{position:absolute;width:330px;height:330px;border:1px solid #2b382e;border-radius:50%;animation:spin 36s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--green);top:43px;left:44px;box-shadow:0 0 18px var(--green)}.orbit:after{top:auto;left:auto;bottom:30px;right:60px;width:5px;height:5px;background:#f0f3ed}@keyframes spin{to{transform:rotate(360deg)}}.chess-emblem{width:235px;height:235px;display:grid;place-items:center;background:linear-gradient(145deg,#1d2921,#101512);border:1px solid #344337;border-radius:28px;transform:rotate(-7deg);box-shadow:20px 24px 70px #0009;position:relative}.chess-emblem:after{content:"";position:absolute;inset:10px;border:1px solid #344337;border-radius:20px}.knight{font-size:142px;line-height:1;color:var(--green);text-shadow:0 12px 28px #b8f36b22;transform:rotate(7deg)}.float-tag{position:absolute;background:#151c17;border:1px solid var(--line);padding:10px 13px;border-radius:5px;font:10px var(--mono);color:var(--muted)}.tag-one{top:48px;right:0}.tag-two{bottom:50px;left:0}.scroll-note{position:absolute;bottom:25px;left:0;display:flex;gap:12px;align-items:center}.scroll-note:before{content:"";width:1px;height:34px;background:var(--green)}
+.ticker{border-block:1px solid var(--line);padding:17px 0;overflow:hidden;white-space:nowrap;color:#6e7b71;font:11px var(--mono);letter-spacing:.14em}.ticker-track{display:inline-block;animation:marquee 32s linear infinite}.ticker span{margin:0 28px;color:var(--green)}@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:105px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px;gap:24px}.section-head h2{font:600 clamp(34px,5vw,54px)/1 var(--display);letter-spacing:-.06em;margin:12px 0 0}.section-head p{max-width:320px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;min-height:270px;display:flex;flex-direction:column;transition:.25s;position:relative;overflow:hidden}.project:hover{border-color:#759a55;transform:translateY(-4px);background:#151c17}.project-top{display:flex;justify-content:space-between;align-items:center}.project-index{font:11px var(--mono);color:#647067}.project-symbol{font-size:26px;color:var(--green)}.project h3{font:600 25px var(--display);letter-spacing:-.04em;margin:34px 0 10px}.project p{font-size:13px;line-height:1.7;color:var(--muted);max-width:470px;margin:0 0 22px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.tags span{font:10px var(--mono);color:#b5c0b6;border:1px solid #303c33;border-radius:3px;padding:6px 8px}.project-link{position:absolute;right:23px;bottom:22px;color:var(--green);font-size:18px;opacity:0;transition:.2s}.project:hover .project-link{opacity:1;transform:translate(3px,-3px)}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}.about-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:25px;align-self:start}.about-card .big{font:600 48px var(--display);letter-spacing:-.07em;color:var(--green)}.about-card p{color:var(--muted);font-size:12px;line-height:1.7}.about-copy h3{font:500 28px/1.25 var(--display);letter-spacing:-.04em;margin:0 0 20px}.about-copy p{font-size:14px;line-height:1.9;color:var(--muted);margin:0 0 15px}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}.fact{border-top:1px solid var(--line);padding-top:12px}.fact b{display:block;font:500 13px var(--display);margin-bottom:5px}.fact small{font:10px var(--mono);color:var(--muted)}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skill{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}.skill .icon{font-size:22px;color:var(--green)}.skill h3{font:600 14px var(--display);margin:16px 0 12px}.skill p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+.board-section{background:#111713;border-block:1px solid var(--line)}.board-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.board-copy h2{font:600 clamp(35px,5vw,55px)/1.02 var(--display);letter-spacing:-.06em;margin:14px 0 20px}.board-copy p{font-size:13px;line-height:1.8;color:var(--muted);max-width:430px}.board{width:min(100%,350px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:8px solid #202b23;border-radius:5px;box-shadow:0 20px 60px #0006;margin:auto;overflow:hidden}.sq{display:grid;place-items:center;font-size:clamp(19px,3.5vw,34px);cursor:pointer;user-select:none;transition:.15s}.sq.light{background:#d9ddc9;color:#1a211b}.sq.dark{background:#71856e;color:#f3f2e8}.sq.selected{box-shadow:inset 0 0 0 4px var(--green);background:#b8f36b!important;color:#14200e}.sq:hover{filter:brightness(1.15)}.puzzle-status{font:11px var(--mono);color:var(--green);margin-top:18px;min-height:18px}.board-actions{display:flex;gap:9px;margin-top:14px}.small-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 11px;border-radius:4px;font:10px var(--mono);cursor:pointer}.small-btn:hover{border-color:var(--green);color:var(--green)}
+.contact{padding:115px 0 80px;text-align:center}.contact h2{font:600 clamp(48px,8vw,88px)/.95 var(--display);letter-spacing:-.08em;margin:18px auto 22px;max-width:850px}.contact p{color:var(--muted);font-size:14px;margin:0 auto 28px}.contact .btn{margin:auto}.footer{border-top:1px solid var(--line);padding:23px 0;display:flex;justify-content:space-between;color:#748077;font:10px var(--mono)}.footer a:hover{color:var(--green)}
+@media(max-width:760px){.wrap{width:min(100% - 34px,560px)}nav{gap:14px}nav a{font-size:11px}.availability{display:none}.hero{grid-template-columns:1fr;padding:70px 0 90px;gap:20px}.hero-art{min-height:300px}.orbit{width:260px;height:260px}.chess-emblem{width:190px;height:190px}.knight{font-size:115px}.tag-one{right:4px}.tag-two{left:4px}.scroll-note{display:none}section{padding:75px 0}.section-head{align-items:start;flex-direction:column}.projects{grid-template-columns:1fr}.about-grid,.board-grid{grid-template-columns:1fr;gap:30px}.skills-grid{grid-template-columns:repeat(2,1fr)}.board{width:min(100%,330px)}.footer{gap:12px;flex-wrap:wrap}}
+@media(max-width:420px){nav{gap:10px}nav a{font-size:10px}.hero h1{font-size:54px}.skills-grid{grid-template-columns:1fr 1fr}.project{padding:20px}.facts{gap:16px}}
+.board{width:min(100%,440px)}
+.cell{position:relative;display:grid;place-items:center;font-size:clamp(22px,5vw,40px);line-height:1;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.cell.light{background:#d9ddc9}.cell.dark{background:#71856e}
+.cell.last{background-image:linear-gradient(#b8f36b77,#b8f36b77)}
+.cell.hint{box-shadow:inset 0 0 0 3px #fff}
+.cell.chk{background-image:radial-gradient(circle,#ff5a4d 0,#ff5a4d99 55%,transparent 78%)}
+.cell.sel{background:#b8f36b}
+.cell:hover{filter:brightness(1.1)}
+.cell.mv::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#14200e77;pointer-events:none}
+.cell.cp::after{content:"";position:absolute;inset:5%;border:4px solid #14200e77;border-radius:50%;pointer-events:none}
+.pw{color:#fdfaf0;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 1px #000}
+.pb{color:#151a16;text-shadow:0 0 2px #e8e4d8aa}
+.cap{margin-top:12px;min-height:16px;text-transform:none;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<header class="wrap topbar">
+  <a class="brand" href="#home">arya<span>.</span></a>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <div class="availability"><i class="dot"></i> OPEN TO OPPORTUNITIES</div>
+</header>
+<main>
+<section class="wrap hero" id="home">
+  <div>
+    <div class="eyebrow mono">CSE GRADUATE · AI/ML ENTHUSIAST</div>
+    <h1>Making<br><em>moves</em> in<br>technology.</h1>
+    <p class="hero-copy">Hey, I'm Arya — a computer science student who likes turning curious ideas into useful things. I build, break, learn, repeat. One move at a time.</p>
+    <div class="actions"><a class="btn primary" href="#work">Explore my work <span class="arrow">↘</span></a><a class="btn secondary" href="https://github.com/Aryaa007" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+  </div>
+  <div class="hero-art" aria-label="Chess knight illustration">
+    <div class="orbit"></div><div class="chess-emblem"><div class="knight">♞</div></div>
+    <div class="float-tag tag-one">♟ &nbsp; THINK. BUILD. REPEAT.</div><div class="float-tag tag-two">CURRENT MOVE: LEVEL UP ↗</div>
+  </div>
+  <div class="scroll-note mono">SCROLL TO EXPLORE</div>
+</section>
+<div class="ticker"><div class="ticker-track">JAVA <span>✳</span> ARTIFICIAL INTELLIGENCE <span>✳</span> MACHINE LEARNING <span>✳</span> PROBLEM SOLVING <span>✳</span> CHESS <span>✳</span> JAVA <span>✳</span> ARTIFICIAL INTELLIGENCE <span>✳</span> MACHINE LEARNING <span>✳</span> PROBLEM SOLVING <span>✳</span> CHESS <span>✳</span></div></div>
+<section class="wrap" id="work">
+  <div class="section-head"><div><div class="mono">01 / SELECTED WORK</div><h2>Moves I've made.</h2></div><p>A few things I've built while exploring AI, machine learning, and software engineering.</p></div>
+  <div class="projects">
+    <a class="project" href="https://github.com/Aryaa007/RAG_Production" target="_blank" rel="noreferrer"><div class="project-top"><span class="project-index">01 — AI / RAG</span><span class="project-symbol">⌕</span></div><h3>DocMind</h3><p>A document Q&A system that helps users get grounded answers from their PDFs using hybrid retrieval and reranking.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>Groq</span></div><span class="project-link">↗</span></a>
+    <a class="project" href="https://github.com/Aryaa007/RapeRiskClassifier-ML" target="_blank" rel="noreferrer"><div class="project-top"><span class="project-index">02 — MACHINE LEARNING</span><span class="project-symbol">⌁</span></div><h3>SafeZone</h3><p>A machine learning project exploring crime-risk classification and prediction through data-driven patterns.</p><div class="tags"><span>Python</span><span>Machine Learning</span><span>Classification</span></div><span class="project-link">↗</span></a>
+    <a class="project" href="https://github.com/Aryaa007/NoDelay" target="_blank" rel="noreferrer"><div class="project-top"><span class="project-index">03 — PREDICTIVE ML</span><span class="project-symbol">◷</span></div><h3>NoDelay</h3><p>A delay-prediction project using a Random Forest model to estimate potential delays and make outcomes easier to anticipate.</p><div class="tags"><span>Python</span><span>Random Forest</span><span>Three.js</span></div><span class="project-link">↗</span></a>
+    <a class="project" href="https://github.com/Aryaa007/AI-Interviwer" target="_blank" rel="noreferrer"><div class="project-top"><span class="project-index">04 — TEAM PROJECT</span><span class="project-symbol">◉</span></div><h3>AI Interviewer</h3><p>An AI-powered interview experience. I worked on integrating the backend and frontend for the application.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>Groq</span><span>Team project</span></div><span class="project-link">↗</span></a>
+  </div>
+</section>
+<section class="wrap" id="about">
+  <div class="section-head"><div><div class="mono">02 / THE PLAYER</div><h2>A little about me.</h2></div></div>
+  <div class="about-grid">
+    <div class="about-card"><div class="mono">PLAYER PROFILE</div><div class="big">Arya.</div><p>Computer Science & Engineering<br>KIIT University · Class of 2027</p><div class="mono" style="margin-top:25px">FAVOURITE STRATEGY</div><p>Stay curious. Keep iterating. Don't resign too early.</p></div>
+    <div class="about-copy"><h3>Curiosity is my favourite debugging tool.</h3><p>I'm pursuing Computer Science and Engineering at KIIT, with a growing interest in AI/ML and backend development. I enjoy understanding how things work under the hood, then using that knowledge to build something practical.</p><p>Outside code, you'll probably find me playing chess, learning something new, or trying to turn a random idea into a side project. I believe good work comes from patience, experimentation, and being okay with a few bad moves along the way.</p><div class="facts"><div class="fact"><b>AI + ML</b><small>AREAS I'M EXPLORING</small></div><div class="fact"><b>Java</b><small>MY GO-TO LANGUAGE</small></div><div class="fact"><b>300+ DSA</b><small>PROBLEMS PRACTISED</small></div><div class="fact"><b>Chess</b><small>RECENT OBSESSION</small></div></div></div>
+  </div>
+</section>
+<section class="wrap" id="skills">
+  <div class="section-head"><div><div class="mono">03 / MY TOOLKIT</div><h2>Pieces in my stack.</h2></div><p>The tools I use to think through problems and bring ideas to life.</p></div>
+  <div class="skills-grid">
+    <div class="skill"><div class="icon">⌘</div><h3>Languages</h3><p>Java · Python · C/C++ · SQL · JavaScript</p></div>
+    <div class="skill"><div class="icon">⌁</div><h3>Backend</h3><p>Spring Boot · FastAPI · REST APIs</p></div>
+    <div class="skill"><div class="icon">◈</div><h3>AI / ML</h3><p>RAG · ChromaDB · Scikit-learn · LLMs</p></div>
+    <div class="skill"><div class="icon">▦</div><h3>Tools</h3><p>Git · GitHub · Linux basics · Streamlit</p></div>
+  </div>
+</section>
+<section class="board-section">
+ <div class="board-copy"><div class="mono">04 / A QUICK BREAK</div><h2>Every move<br>has a <em class="green">purpose.</em></h2><p>A real game of chess. You’re white. Tap a piece, then tap a dotted square. Black answers right away. Stuck? Ask for a hint.</p><div class="puzzle-status" id="boardStatus">You play white. Your move.</div><div class="cap mono" id="cap"></div><div class="board-actions"><button class="small-btn" id="newGame">NEW GAME</button><button class="small-btn" id="undoMove">UNDO</button><button class="small-btn" id="hintMove">HINT ↗</button></div></div>
+<div class="board" id="board" aria-label="Interactive chessboard"></div>
+</section>
+<section class="contact wrap" id="contact"><div class="mono">05 / YOUR MOVE</div><h2>Have a good<br><span class="green">move in mind?</span></h2><p>I'm always up for interesting ideas, projects, and conversations.</p><a class="btn primary" href="https://github.com/Aryaa007" target="_blank" rel="noreferrer">Find me on GitHub <span class="arrow">↗</span></a></section>
+</main>
+<footer class="wrap footer"><span>© 2026 ARYA PARIHAR</span><span>BUILT WITH CURIOSITY & A LITTLE STRATEGY ♞</span><a href="#home">BACK TO TOP ↑</a></footer>
+<script>
+(()=>{
+const G={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟\uFE0E'};
+const V={p:100,n:320,b:330,r:500,q:900,k:20000};
+const N=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],Kd=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]],Rd=Kd.slice(0,4),Bd=Kd.slice(4);
+const isW=p=>p===p.toUpperCase();
+const boardEl=document.getElementById('board'),statusEl=document.getElementById('boardStatus'),capEl=document.getElementById('cap');
+const say=t=>statusEl.textContent=t;
+function parse(f){const a=[];for(const ch of f){if(ch==='/')continue;if(/\d/.test(ch))for(let i=0;i<+ch;i++)a.push('');else a.push(ch)}return a}
+
+function gen(b,col){
+  const out=[],w=col==='w';
+  for(let i=0;i<64;i++){
+    const p=b[i];if(!p||isW(p)!==w)continue;
+    const t=p.toLowerCase(),r=i>>3,c=i&7;
+    const add=(rr,cc)=>{if(rr<0||rr>7||cc<0||cc>7)return false;const j=rr*8+cc,q=b[j];if(q&&isW(q)===w)return false;out.push({f:i,t:j,x:!!q});return !q};
+    if(t==='p'){
+      const d=w?-1:1,sr=w?6:1,rr=r+d;
+      if(rr>=0&&rr<=7&&!b[rr*8+c]){
+        out.push({f:i,t:rr*8+c,x:false});
+        if(r===sr&&!b[(r+2*d)*8+c])out.push({f:i,t:(r+2*d)*8+c,x:false});
+      }
+      for(const dc of[-1,1]){const cc=c+dc;if(cc<0||cc>7||rr<0||rr>7)continue;const q=b[rr*8+cc];if(q&&isW(q)!==w)out.push({f:i,t:rr*8+cc,x:true})}
+    }else if(t==='n'){N.forEach(([dc,dr])=>add(r+dr,c+dc))}
+    else if(t==='k'){Kd.forEach(([dc,dr])=>add(r+dr,c+dc))}
+    else{(t==='r'?Rd:t==='b'?Bd:Kd).forEach(([dc,dr])=>{let rr=r+dr,cc=c+dc;while(add(rr,cc)){rr+=dr;cc+=dc}})}
+  }
+  return out;
+}
+function apply(b,m){const n=b.slice(),p=n[m.f];n[m.t]=p;n[m.f]='';if((p==='P'&&m.t<8)||(p==='p'&&m.t>55))n[m.t]=isW(p)?'Q':'q';return n}
+function inCheck(b,col){const k=b.indexOf(col==='w'?'K':'k');return k<0||gen(b,col==='w'?'b':'w').some(m=>m.t===k)}
+const legal=(b,col)=>gen(b,col).filter(m=>!inCheck(apply(b,m),col));
+
+function evalB(b){
+  let s=0;
+  for(let i=0;i<64;i++){
+    const p=b[i];if(!p)continue;
+    const t=p.toLowerCase(),r=i>>3,c=i&7,w=isW(p),cen=7-Math.abs(r-3.5)-Math.abs(c-3.5);
+    let v=V[t];
+    if(t==='n'||t==='b')v+=cen*4;
+    if(t==='p')v+=(w?6-r:r-1)*6+cen*2;
+    s+=w?v:-v;
+  }
+  return s;
+}
+function search(b,col,d,a,bt){
+  if(!b.includes(col==='w'?'K':'k'))return -50000-d;
+  if(d===0)return(col==='w'?1:-1)*evalB(b);
+  const ms=gen(b,col);if(!ms.length)return 0;
+  ms.sort((x,y)=>y.x-x.x);
+  const o=col==='w'?'b':'w';let best=-Infinity;
+  for(const m of ms){const s=-search(apply(b,m),o,d-1,-bt,-a);if(s>best)best=s;if(best>a)a=best;if(a>=bt)break}
+  return best;
+}
+function bestMove(b,col){
+  const ms=legal(b,col);if(!ms.length)return null;
+  const o=col==='w'?'b':'w';let bm=null,bs=-Infinity;
+  for(const m of ms.sort(()=>Math.random()-.5)){const s=-search(apply(b,m),o,2,-Infinity,Infinity)+Math.random()*8;if(s>bs){bs=s;bm=m}}
+  return bm;
+}
+
+let b,turn,sel,hist,last,busy,hint,over;
+function reset(){b=parse('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR');turn='w';sel=null;hist=[];last=null;busy=false;hint=null;over=false;render();say('You play white. Your move.')}
+
+function render(){
+  const targets=sel!==null?legal(b,'w').filter(m=>m.f===sel):[];
+  const ck=inCheck(b,turn)?b.indexOf(turn==='w'?'K':'k'):-1;
+  boardEl.innerHTML='';
+  for(let i=0;i<64;i++){
+    const p=b[i],d=document.createElement('div');
+    d.className='cell '+((((i>>3)+(i&7))%2===0)?'light':'dark');
+    if(i===sel)d.classList.add('sel');
+    if(last&&(i===last.f||i===last.t))d.classList.add('last');
+    if(i===ck)d.classList.add('chk');
+    if(hint&&(i===hint.f||i===hint.t))d.classList.add('hint');
+    const tg=targets.find(m=>m.t===i);
+    if(tg)d.classList.add(tg.x?'cp':'mv');
+    if(p){const s=document.createElement('span');s.className=isW(p)?'pw':'pb';s.textContent=G[p.toUpperCase()];d.appendChild(s)}
+    d.onclick=()=>click(i);
+    boardEl.appendChild(d);
+  }
+  const cnt={};for(const p of b)if(p)cnt[p]=(cnt[p]||0)+1;
+  const init={P:8,N:2,B:2,R:2,Q:1,p:8,n:2,b:2,r:2,q:1};
+  const row=s=>s.split('').map(k=>G[k.toUpperCase()].repeat(Math.max(0,init[k]-(cnt[k]||0)))).join('');
+  capEl.textContent='You took '+(row('qrbnp')||'nothing yet')+(row('QRBNP')?'  ·  Lost '+row('QRBNP'):'');
+}
+function click(i){
+  if(busy||over||turn!=='w')return;
+  if(sel!==null){const m=legal(b,'w').find(m=>m.f===sel&&m.t===i);if(m){play(m);return}}
+  const p=b[i];
+  if(p&&isW(p)){sel=i;hint=null}else sel=null;
+  render();
+}
+function finish(){
+  const ms=legal(b,turn),chk=inCheck(b,turn);
+  if(!ms.length){over=true;say(chk?(turn==='b'?'Checkmate. You win! Now hire me. ♞':'Checkmate. Black wins. Hit NEW GAME.'):'Stalemate. It’s a draw.');return true}
+  say(turn==='w'?(chk?'Check! Save your king.':'Your move.'):(chk?'Check! Black must respond.':''));
+  return false;
+}
+function play(m){
+  hist.push({b,last});b=apply(b,m);last=m;sel=null;hint=null;
+  turn=turn==='w'?'b':'w';
+  render();
+  if(!finish()&&turn==='b'){
+    busy=true;say('Black is thinking…');
+    setTimeout(()=>{const a=bestMove(b,'b');busy=false;if(a)play(a)},350);
+  }
+}
+document.getElementById('newGame').onclick=()=>{if(!busy)reset()};
+document.getElementById('undoMove').onclick=()=>{
+  if(busy||!hist.length)return;
+  const n=turn==='w'?2:1;
+  for(let k=0;k<n&&hist.length;k++){const h=hist.pop();b=h.b;last=h.last}
+  turn='w';over=false;sel=null;hint=null;render();say('Move undone. Your move.');
+};
+document.getElementById('hintMove').onclick=()=>{
+  if(busy||over||turn!=='w')return;
+  hint=bestMove(b,'w');sel=null;render();say('Try the highlighted squares.');
+};
+reset();
+})();
+</script>
+</body></html>
